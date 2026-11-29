@@ -25,5 +25,4 @@ BUILD_DIR = ./build
 # the root.
 OBJ_DIR = $(BUILD_DIR)/mandatory
 OBJ_BONUS_DIR = $(BUILD_DIR)/bonus
-LIBS_DIR = ./libs
 DOCKER_IMAGE = ft_ssl-test

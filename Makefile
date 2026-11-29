@@ -42,7 +42,7 @@ $(OBJ_BONUS_DIR)/%.o: $(SRC_DIR)/%.c | submodules
 
 submodules:
 	@if [ ! -f $(LIBFT)Makefile ]; then \
-		$(call explain,Initializing the submodules in $(LIBS_DIR)); \
+		$(call explain,Initializing the submodule in $(LIBFT)); \
 		$(call run,git submodule update --init --remote --recursive); \
 	fi
 
@@ -76,7 +76,7 @@ fclean: clean
 
 re: fclean all
 
-# The image copies libs/ as it is: fetch the submodule first. Every rule
+# The image copies libft/ as it is: fetch the submodule first. Every rule
 # rebuilds the image, so it always tests the current sources (docker's cache
 # makes this instant when nothing changed).
 docker-build: submodules

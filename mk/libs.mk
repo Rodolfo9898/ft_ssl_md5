@@ -11,7 +11,7 @@
 # **************************************************************************** #
 
 # libft: the string, memory and output helpers, built by its own Makefile.
-LIBFT = $(LIBS_DIR)/libft/
+LIBFT = ./libft/
 LIBFT_LIB = $(addprefix $(LIBFT),libft.a)
 LIBFT_FILES = $(wildcard $(LIBFT)Makefile $(LIBFT)mk/*.mk \
 	$(LIBFT)include/*.h $(LIBFT)include/core/*.h $(LIBFT)sources/*.c $(LIBFT)sources/*/*.c)

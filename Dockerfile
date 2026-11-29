@@ -8,7 +8,7 @@
 #   - the bonus must read its commands from the standard input until exit,
 #     quit or the end of the input.
 # The exit status is the total number of failed checks. The libft submodule in
-# libs/ must be checked out first: it is copied into the image as it is. The
+# libft/ must be checked out first: it is copied into the image as it is. The
 # docker-* rules of the Makefile do this for you.
 #
 #   make docker-mandatory                              # mandatory part only

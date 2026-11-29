@@ -163,9 +163,9 @@ storing a second copy, so the library keeps a single source of truth.
 
 | Path | Repository | Pinned commit |
 |---|---|---|
-| `libs/libft` | https://github.com/Rodolfo9898/libft | `0f4b7bf` |
+| `libft` | https://github.com/Rodolfo9898/libft | `0f4b7bf` |
 
-- `git clone` leaves `libs/` empty. The first `make` runs
+- `git clone` leaves `libft/` empty. The first `make` runs
   `git submodule update --init --remote --recursive` (rule `submodules` in the
   `Makefile`), which puts libft at the newest commit of its `master` branch. It is then
   built by its own Makefile before the programs. `git clone --recurse-submodules`
@@ -201,7 +201,7 @@ include/
   ft_ssl_md5.h         prototypes, under the name of the file that defines them
   core/                libs.h (system headers and libft), defines.h (BONUS_MODE and every
                        constant, under the names of the standards), enums.h, structs.h
-libs/                libft (git submodule, see above)
+libft/               libft (git submodule, see above)
 sources/
   main.c               main() and nothing else: the usage (or, in the bonus, the command
                        reader) without a command, else the command

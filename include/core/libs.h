@@ -20,6 +20,6 @@
 # include <stdlib.h>
 # include <string.h>
 # include <unistd.h>
-# include "../../libs/libft/include/libft.h"
+# include "../../libft/include/libft.h"
 
 #endif
