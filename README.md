@@ -347,4 +347,4 @@ circulant row are the only data written by hand.
 - Norminette - https://github.com/42School/norminette
 - Valgrind - https://valgrind.org/docs/manual/manual.html
 
-**Use of AI.** An AI assistant (Claude) was used for review,it checked the finished library against the subject and the Norm, pointed out failures and explained why they did not match the subject.
+**Use of AI.** An AI assistant (Claude) reviewed the finished project against the subject, pointed out failures and explained why they did not match the subject, and proposed fixes.
