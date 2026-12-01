@@ -336,15 +336,15 @@ circulant row are the only data written by hand.
 ## Resources
 
 **The subject's topics**
-- Cryptographic hash function - https://en.wikipedia.org/wiki/Cryptographic_hash_function
-- RFC 1321, The MD5 Message-Digest Algorithm - https://www.rfc-editor.org/rfc/rfc1321
-- FIPS 180-4, Secure Hash Standard (SHA-256) - https://csrc.nist.gov/pubs/fips/180-4/upd1/final
-- The WHIRLPOOL Hashing Function, P. Barreto and V. Rijmen - https://web.archive.org/web/20171129084214/http://www.larc.usp.br/~pbarreto/WhirlpoolPage.html
-- Merkle-Damgard construction - https://en.wikipedia.org/wiki/Merkle%E2%80%93Damg%C3%A5rd_construction
-- `man md5sum`, `man sha256sum`, `man openssl-dgst`, `man 2 read`, `man 2 write`
+- [Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function)
+- [RFC 1321, The MD5 Message-Digest Algorithm](https://www.rfc-editor.org/rfc/rfc1321)
+- [FIPS 180-4, Secure Hash Standard (SHA-256)](https://csrc.nist.gov/pubs/fips/180-4/upd1/final)
+- [The WHIRLPOOL Hashing Function, P. Barreto and V. Rijmen](https://web.archive.org/web/20171129084214/http://www.larc.usp.br/~pbarreto/WhirlpoolPage.html)
+- [Merkle-Damgard construction](https://en.wikipedia.org/wiki/Merkle%E2%80%93Damg%C3%A5rd_construction)
+- [`man md5sum`](https://man.archlinux.org/man/md5sum.1), [`man sha256sum`](https://man.archlinux.org/man/sha256sum.1), [`man openssl-dgst`](https://docs.openssl.org/3.0/man1/openssl-dgst/), [`man 2 read`](https://man7.org/linux/man-pages/man2/read.2.html), [`man 2 write`](https://man7.org/linux/man-pages/man2/write.2.html)
 
 **Tools**
-- Norminette - https://github.com/42School/norminette
-- Valgrind - https://valgrind.org/docs/manual/manual.html
+- [Norminette](https://github.com/42School/norminette)
+- [Valgrind](https://valgrind.org/docs/manual/manual.html)
 
 **Use of AI.** An AI assistant (Claude) reviewed the finished project against the subject, pointed out failures and explained why they did not match the subject, and proposed fixes.
