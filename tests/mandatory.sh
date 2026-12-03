@@ -4,11 +4,12 @@
 
 source "$(dirname "$0")/setup.sh"
 
-echo "### make"
+makefile_checks
+ui_section "make"
 build all
 cd "$OUT" || exit 1
 
-echo "### usage and invalid commands (ft_ssl_md5.pdf p.7)"
+ui_section "usage and invalid commands (ft_ssl_md5.pdf p.7)"
 $SSL </dev/null >run.out 2>run.err
 code=$?
 same "no command: the usage, on stderr" \
@@ -27,7 +28,7 @@ check $([ $? -ne 0 ]; echo $?) "foobar: status not 0"
 $SSL whirlpool -s abc 2>&1 | grep -q "'whirlpool' is an invalid command"
 check $? "whirlpool is a bonus command: make does not have it"
 
-echo "### the examples of the subject (md5 p.9, sha256 p.10)"
+ui_section "the examples of the subject (md5 p.9, sha256 p.10)"
 same 'echo "42 is nice" | md5' "(stdin)= 35f1d6de0302e2086a4e472266efb3a9" \
 	"$(echo "42 is nice" | $SSL md5 2>&1)"
 same 'echo "42 is nice" | md5 -p' '("42 is nice")= 35f1d6de0302e2086a4e472266efb3a9' \
@@ -73,7 +74,7 @@ same "sha256 -p -q -r -s foo file: the same flags as md5" "$(printf 'hi\n%s\n%s\
 	f9eb9a5a063eb386a18525c074e1065c316ec434f911e0d7d59ba2d9fd134705)" \
 	"$(echo hi | $SSL sha256 -q -r -p -s foo file 2>&1)"
 
-echo "### digests against md5sum and sha256sum"
+ui_section "digests against md5sum and sha256sum"
 bad_md5=0
 bad_sha=0
 for n in $(seq 0 130) 1000 4095 4096 4097 65537 1048576 20000000; do
@@ -92,7 +93,7 @@ same 'md5 -s ""' 'MD5 ("") = d41d8cd98f00b204e9800998ecf8427e' "$($SSL md5 -s ''
 same 'sha256 -r -s "" (quotes kept)' \
 	'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 ""' "$($SSL sha256 -r -s '')"
 
-echo "### errors: a reason on stderr, status not 0, and stdin is never read for them"
+ui_section "errors: a reason on stderr, status not 0, and stdin is never read for them"
 mkdir -p a_directory
 for target in no_such_file a_directory; do
 	run_open_stdin $SSL md5 "$target"
@@ -127,7 +128,7 @@ if [ -w /dev/full ]; then
 	check $? "md5 -s abc >/dev/full -> $(head -c 80 run.err) (status $code)"
 fi
 
-echo "### leaks (valgrind)"
+ui_section "leaks (valgrind)"
 echo "some input" >stdin.txt
 leak_check "md5 -p -s foo file no_such_file -s bar" stdin.txt $SSL md5 -p -s foo file no_such_file -s bar
 leak_check "sha256 -r -q -p file" stdin.txt $SSL sha256 -r -q -p file
@@ -137,5 +138,5 @@ leak_check "md5 -s (missing string)" stdin.txt $SSL md5 -s
 leak_check "foobar" stdin.txt $SSL foobar
 leak_check "no command" stdin.txt $SSL
 
-echo "### mandatory: $FAILS failed check(s)"
+ui_summary mandatory "$FAILS"
 exit "$FAILS"

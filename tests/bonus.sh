@@ -5,11 +5,11 @@
 source "$(dirname "$0")/setup.sh"
 SSL=$ROOT/ft_ssl_bonus
 
-echo "### make bonus"
+ui_section "make bonus"
 build bonus
 cd "$OUT" || exit 1
 
-echo "### commands read from stdin (ft_ssl_md5.pdf p.12)"
+ui_section "commands read from stdin (ft_ssl_md5.pdf p.12)"
 same "the piped example of the subject" \
 	'MD5 ("42 is nice") = 0029a98ee90fdb85d70924d44d3c9e75
 SHA256 ("42 is nice") = b7e44c7a40c5f80139f0a50f3650fb2bd8d00b0d24667c4c2ca32c88e13b758f' \
@@ -44,7 +44,7 @@ code=$?
 [ "$code" -ne 0 ] && [ "$code" -ne 124 ]
 check $? "a failed command makes the final status not 0 (status $code)"
 
-echo "### the mandatory part still works with make bonus"
+ui_section "the mandatory part still works with make bonus"
 same "md5 -p -s foo file" '("hi")= 764efa883dda1e11db47671c4a3bbd9e
 MD5 ("foo") = acbd18db4cc2f85cedef654fccc4a4d8
 MD5 (file) = 53d53ea94217b259c11a5a2d104ec58a' "$(echo hi | $SSL md5 -p -s foo file 2>&1)"
@@ -52,7 +52,7 @@ run_open_stdin $SSL sha256 no_such_file
 [ "$CODE" -eq 1 ] && [ -z "$STDOUT" ]
 check $? "sha256 no_such_file: an error, and stdin is not read (status $CODE)"
 
-echo "### whirlpool"
+ui_section "whirlpool"
 same 'whirlpool -s "" (ISO test vector)' \
 	'WHIRLPOOL ("") = 19fa61d75522a4669b44e39c1d2e1726c530232130d407f89afee0964997f7a73e83be698b288febcf88e3e03c4f0757ea8964e59b63d93708b138cc42a66eb3' \
 	"$($SSL whirlpool -s '' 2>&1)"
@@ -78,7 +78,7 @@ else
 	note "openssl has no whirlpool here (its legacy provider): the comparison is skipped"
 fi
 
-echo "### leaks (valgrind)"
+ui_section "leaks (valgrind)"
 printf 'md5 -s "42 is nice"\nsha256 -q website\nfoobar\n\n  \nmd5 -s "unterminated\nwhirlpool -s a\\ b file\nmd5 no_such_file\nexit\n' >session.txt
 leak_check "a session: commands, foobar, blank lines, quotes, exit" session.txt $SSL
 printf 'md5 -s x' >no_newline.txt
@@ -86,5 +86,5 @@ leak_check "a session ended by the end of the input" no_newline.txt $SSL
 echo "some input" >stdin.txt
 leak_check "whirlpool -p -r -s foo file no_such_file" stdin.txt $SSL whirlpool -p -r -s foo file no_such_file
 
-echo "### bonus: $FAILS failed check(s)"
+ui_summary bonus "$FAILS"
 exit "$FAILS"
