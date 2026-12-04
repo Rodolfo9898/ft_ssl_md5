@@ -290,7 +290,7 @@ bits on 64 bits. Whirlpool builds its eight tables and ten round constants on it
 round, from the S-box and the circulant row in GF(2^8), then runs a Miyaguchi-Preneel
 compression on 512-bit blocks, with a 256-bit length. Each input is read whole, then
 hashed: simple, and fast enough (for 50 MB, about 0.9 s for md5, 1.4 s for sha256 and
-2.4 s for whirlpool, compiled with `-O2` like fract-ol), at the cost of holding the input
+2.4 s for whirlpool, compiled with `-O2`), at the cost of holding the input
 and its padded copy in memory.
 
 **The bonus never touches the mandatory build.** `make bonus` compiles every file again

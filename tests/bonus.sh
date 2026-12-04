@@ -9,7 +9,7 @@ ui_section "make bonus"
 build bonus
 cd "$OUT" || exit 1
 
-ui_section "commands read from stdin (ft_ssl_md5.pdf p.12)"
+ui_section "commands read from stdin"
 same "the piped example of the subject" \
 	'MD5 ("42 is nice") = 0029a98ee90fdb85d70924d44d3c9e75
 SHA256 ("42 is nice") = b7e44c7a40c5f80139f0a50f3650fb2bd8d00b0d24667c4c2ca32c88e13b758f' \

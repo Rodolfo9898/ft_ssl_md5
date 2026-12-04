@@ -9,7 +9,7 @@ ui_section "make"
 build all
 cd "$OUT" || exit 1
 
-ui_section "usage and invalid commands (ft_ssl_md5.pdf p.7)"
+ui_section "usage and invalid commands"
 $SSL </dev/null >run.out 2>run.err
 code=$?
 same "no command: the usage, on stderr" \
@@ -28,7 +28,7 @@ check $([ $? -ne 0 ]; echo $?) "foobar: status not 0"
 $SSL whirlpool -s abc 2>&1 | grep -q "'whirlpool' is an invalid command"
 check $? "whirlpool is a bonus command: make does not have it"
 
-ui_section "the examples of the subject (md5 p.9, sha256 p.10)"
+ui_section "the examples of the subject (md5 and sha256)"
 same 'echo "42 is nice" | md5' "(stdin)= 35f1d6de0302e2086a4e472266efb3a9" \
 	"$(echo "42 is nice" | $SSL md5 2>&1)"
 same 'echo "42 is nice" | md5 -p' '("42 is nice")= 35f1d6de0302e2086a4e472266efb3a9' \
