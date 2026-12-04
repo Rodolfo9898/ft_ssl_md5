@@ -15,7 +15,7 @@
 
 # include "defines.h"
 
-/* The families of commands: the digests now, the others in later projects */
+/* The families of commands: the digests (run here) and the ciphers (named) */
 typedef enum e_command_group
 {
 	COMMAND_GROUP_STANDARD,

@@ -6,9 +6,9 @@
 
 Cryptographic hashing from scratch. `ft_ssl` recodes part of OpenSSL: it hashes
 strings, files and its standard input with **md5** and **sha256**, written from their
-specifications, and prints the digest the way the subject shows it. It is the first
-ft_ssl project, so the program is built to take more commands later (standard and
-cipher commands) without being rewritten.
+specifications, and prints the digest the way the subject shows it. The program
+is built so that more commands (standard and cipher commands) can be added without
+rewriting it.
 
 | Part | Program | What it does |
 |---|---|---|
