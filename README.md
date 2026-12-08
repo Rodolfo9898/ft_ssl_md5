@@ -128,6 +128,23 @@ and the end of the input, blank lines, and lines compared with the same argument
 on the command line. Whirlpool is checked on the ISO test vectors, with its four flags,
 and against `openssl whirlpool` up to 5 MB. valgrind checks whole sessions.
 
+### A terminal with everything installed: `make docker-shell`
+
+`make docker-shell` installs every dependency of the project in a Docker image (build-essential, valgrind, openssl (to compare with)), then opens a bash terminal inside it, in the project, with `./ft_ssl` and `./ft_ssl_bonus` already built. Only Docker is needed on this computer. From that terminal you can build, test and run the project as on a Linux machine that has everything installed:
+
+```sh
+make docker-shell                 # on this computer: builds the image, opens the terminal
+make && make bonus                # inside: build and run
+echo "42 is nice" | ./ft_ssl md5
+bash tests/mandatory.sh           # inside: the tests
+bash tests/bonus.sh
+exit                              # leaves the terminal; the container is removed
+```
+
+The terminal runs as the unprivileged user `tester`, as the checks do.
+
+The terminal works on a copy of the project taken when the image was built: after changing the sources on this computer, type `exit` and run `make docker-shell` again.
+
 ### Testing on Linux with Docker
 
 The `Dockerfile` builds both programs in Debian and runs the same checks there, so the
