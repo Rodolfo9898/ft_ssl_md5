@@ -6,7 +6,7 @@
 #    By: rperez-t <rperez-t@student.42belgium.be>   +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/22 15:25:15 by rperez-t          #+#    #+#              #
-#    Updated: 2026/11/22 18:29:45 by rperez-t         ###   ########.fr        #
+#    Updated: 2026/12/09 20:10:00 by rperez-t         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -32,15 +32,15 @@ UTILS_SRCS = buffer.c dispatch.c output.c
 # prints the usage and the command table has no whirlpool, see
 # include/core/defines.h.
 BONUS_SRCS = stdin_bonus.c tokenize_bonus.c tokens_bonus.c \
-			whirlpool_bonus.c whirlpool_block_bonus.c whirlpool_build_bonus.c \
-			whirlpool_tables_bonus.c
+            whirlpool_bonus.c whirlpool_block_bonus.c whirlpool_build_bonus.c \
+            whirlpool_tables_bonus.c
 
 SRC_FILES = $(MAIN_SRCS) \
-			$(addprefix $(BITS_DIR)/,$(BITS_SRCS)) \
-			$(addprefix $(DIGEST_DIR)/,$(DIGEST_SRCS)) \
-			$(addprefix $(HASH_DIR)/,$(HASH_SRCS)) \
-			$(addprefix $(UTILS_DIR)/,$(UTILS_SRCS)) \
-			$(addprefix $(BONUS_DIR)/,$(BONUS_SRCS))
+            $(addprefix $(BITS_DIR)/,$(BITS_SRCS)) \
+            $(addprefix $(DIGEST_DIR)/,$(DIGEST_SRCS)) \
+            $(addprefix $(HASH_DIR)/,$(HASH_SRCS)) \
+            $(addprefix $(UTILS_DIR)/,$(UTILS_SRCS)) \
+            $(addprefix $(BONUS_DIR)/,$(BONUS_SRCS))
 
 OBJ_FILES = $(addprefix $(OBJ_DIR)/,$(SRC_FILES:.c=.o))
 OBJ_BONUS_FILES = $(addprefix $(OBJ_BONUS_DIR)/,$(SRC_FILES:.c=.o))

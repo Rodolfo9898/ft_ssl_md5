@@ -2,12 +2,15 @@
 # Bonus checks (make bonus, then ./ft_ssl_bonus): the command reader of the
 # standard input, and whirlpool. Exit status: the number of failed checks.
 
+BONUS_MODE=1
 source "$(dirname "$0")/setup.sh"
-SSL=$ROOT/ft_ssl_bonus
+source "$(dirname "$0")/mandatory.sh"
 
 ui_section "make bonus"
 build bonus
 cd "$OUT" || exit 1
+
+rerun_mandatory
 
 ui_section "commands read from stdin"
 same "the piped example of the subject" \
@@ -86,5 +89,4 @@ leak_check "a session ended by the end of the input" no_newline.txt $SSL
 echo "some input" >stdin.txt
 leak_check "whirlpool -p -r -s foo file no_such_file" stdin.txt $SSL whirlpool -p -r -s foo file no_such_file
 
-ui_summary bonus "$FAILS"
-exit "$FAILS"
+finish

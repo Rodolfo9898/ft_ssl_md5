@@ -1,32 +1,32 @@
 #!/bin/bash
 # Mandatory checks (make, then ./ft_ssl md5 and sha256). Exit status: the
 # number of failed checks.
+# bonus.sh runs mandatory_checks again, on the bonus build.
 
-source "$(dirname "$0")/setup.sh"
-
-makefile_checks
-ui_section "make"
-build all
-cd "$OUT" || exit 1
-
+# What the bonus build must do too (the body is not indented: its strings stay as they were).
+mandatory_checks() {
 ui_section "usage and invalid commands"
-$SSL </dev/null >run.out 2>run.err
-code=$?
-same "no command: the usage, on stderr" \
-	"usage: ft_ssl command [flags] [file/string]" "$(cat run.out run.err)"
-[ "$code" -ne 0 ] && [ ! -s run.out ]
-check $? "no command: status $code, nothing on stdout"
-INVALID="ft_ssl: Error: 'foobar' is an invalid command.
+if [ "$BONUS_MODE" -eq 0 ]; then
+	$SSL </dev/null >run.out 2>run.err
+	code=$?
+	same "no command: the usage, on stderr" \
+		"usage: ft_ssl command [flags] [file/string]" "$(cat run.out run.err)"
+	[ "$code" -ne 0 ] && [ ! -s run.out ]
+	check $? "no command: status $code, nothing on stdout"
+	INVALID="ft_ssl: Error: 'foobar' is an invalid command.
 Commands:
 md5
 sha256
 Flags:
 -p -q -r -s"
-same "foobar: the error and the commands" "$INVALID" "$($SSL foobar 2>&1)"
-$SSL foobar >/dev/null 2>&1
-check $([ $? -ne 0 ]; echo $?) "foobar: status not 0"
-$SSL whirlpool -s abc 2>&1 | grep -q "'whirlpool' is an invalid command"
-check $? "whirlpool is a bonus command: make does not have it"
+	same "foobar: the error and the commands" "$INVALID" "$($SSL foobar 2>&1)"
+	$SSL foobar >/dev/null 2>&1
+	check $([ $? -ne 0 ]; echo $?) "foobar: status not 0"
+	$SSL whirlpool -s abc 2>&1 | grep -q "'whirlpool' is an invalid command"
+	check $? "whirlpool is a bonus command: make does not have it"
+else
+	skip "no command, foobar and whirlpool" "mandatory only: the bonus reads commands from stdin and has whirlpool"
+fi
 
 ui_section "the examples of the subject (md5 and sha256)"
 same 'echo "42 is nice" | md5' "(stdin)= 35f1d6de0302e2086a4e472266efb3a9" \
@@ -137,6 +137,15 @@ leak_check "md5 a_directory" stdin.txt $SSL md5 a_directory
 leak_check "md5 -s (missing string)" stdin.txt $SSL md5 -s
 leak_check "foobar" stdin.txt $SSL foobar
 leak_check "no command" stdin.txt $SSL
+}
 
-ui_summary mandatory "$FAILS"
-exit "$FAILS"
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then
+	BONUS_MODE=0
+	source "$(dirname "$0")/setup.sh"
+	makefile_checks
+	ui_section "make"
+	build all
+	cd "$OUT" || exit 1
+	mandatory_checks
+	finish
+fi

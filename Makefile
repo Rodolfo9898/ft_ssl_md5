@@ -6,7 +6,7 @@
 #    By: rperez-t <rperez-t@student.42belgium.be>   +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/03/15 16:57:32 by rperez-t          #+#    #+#              #
-#    Updated: 2026/11/22 16:10:55 by rperez-t         ###   ########.fr        #
+#    Updated: 2026/12/09 23:00:00 by rperez-t         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -76,6 +76,19 @@ fclean: clean
 
 re: fclean all
 
+# The checks of tests/ on this machine, each on its build: make test-mandatory,
+# make test-bonus, or make test for both (it fails when one check fails). make
+# docker-mandatory and make docker-bonus run the same checks in the Docker
+# image, which has every tool they use.
+test: all bonus
+	@bash tests/mandatory.sh; m=$$?; bash tests/bonus.sh; s=$$((m + $$?)); exit $$((s > 255 ? 255 : s))
+
+test-mandatory: all
+	bash tests/mandatory.sh
+
+test-bonus: bonus
+	bash tests/bonus.sh
+
 # The image copies libft/ as it is: fetch the submodule first. Every rule
 # rebuilds the image, so it always tests the current sources (docker's cache
 # makes this instant when nothing changed).
@@ -102,7 +115,7 @@ docker-clean:
 		$(call warn,nothing to remove: there is no docker image $(DOCKER_IMAGE)); \
 	fi
 
-.PHONY: all bonus clean debug fclean re submodules \
+.PHONY: all bonus clean debug fclean re submodules test test-mandatory test-bonus \
 	docker-build docker-shell docker-mandatory docker-bonus docker-clean
 
 -include $(DEP_FILES)
